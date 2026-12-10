@@ -52,6 +52,14 @@ We implemented the bivariate bicycle codes [[144, 12, 12]] and [[288, 12, 18]] o
 
 ![Bivariate bicycle codes: Localinf, BP min-sum, BP product-sum and BP-OSD, one panel per code](results/bb/fig_pub.png)
 
+### Generalized bicycle codes
+
+We took the [[900, 50, 15]] generalized bicycle code of Ref. [5] and a [[1800, 50]] code of the same construction,
+and compare Localinf (whole TN) with BP and BP-OSD [5, 6], with X and Z errors. Details:
+[`families/gb`](families/gb/README.md).
+
+![Generalized bicycle codes: Localinf, BP min-sum, BP product-sum and BP-OSD, one panel per code](results/gb/fig_pub.png)
+
 ## References
 
 - [M] S. Midha, S. Gopalakrishnan, D. A. Abanin, "Universal local decoders for confined quantum LDPC codes", arXiv
@@ -79,8 +87,8 @@ We implemented the bivariate bicycle codes [[144, 12, 12]] and [[288, 12, 18]] o
 | `uli/` | the code: `codes.py` (random seeds, GF(2), distance), `hgp.py` (`HGPCode`), `css.py` (`CSSCode`, any CSS code), `hyperbolic.py` (the {5,3,3,5} codes), `gf2.py` (bit-packed GF(2)), `decoder.py` (`Decoder`, `variant`), `ssf.py` (`SSF`), `flood.py` (the BP of Breuckmann-Londe) |
 | `scripts/` | run scripts (`python -m scripts.<name>`): sweep shards (`ens_shard`, `xz_shard`), code construction (`make_code`, `gb_codes`), distances (`distance`, `hyp_logicals`), aggregation (`xz_points`) |
 | `plot_scripts/` | figure scripts (`python -m plot_scripts.<name>`) |
-| `della/` | the Slurm jobs behind the results, one folder per study (`della/README.md`): `fix/` (SSF), `fixa/` and `fixlow/` (Localinf), `hyp/` (hyperbolic), `mitten/`, `bb/` |
-| `codes/` | the codes: (5,6) `hgp56_n{60,90,120,150,180,240,300,360}` and (5,10) `hgp510_n{50,...,300}` (classical seeds), hyperbolic `hyp5335_n{9792,19584,90000}`, Mitten `mitten/mitten_n{630,780,975}`, BB `bb/bb_n{144,288}` (H_X, H_Z) |
+| `della/` | the Slurm jobs behind the results, one folder per study (`della/README.md`): `fix/` (SSF), `fixa/` and `fixlow/` (Localinf), `hyp/` (hyperbolic), `mitten/`, `bb/`, `gb/` |
+| `codes/` | the codes: (5,6) `hgp56_n{60,90,120,150,180,240,300,360}` and (5,10) `hgp510_n{50,...,300}` (classical seeds), hyperbolic `hyp5335_n{9792,19584,90000}`, Mitten `mitten/mitten_n{630,780,975}`, BB `bb/bb_n{144,288}`, GB `gb/gb_n{900,1800}` (H_X, H_Z) |
 | `results/` | the data and figures shown above, one folder per family |
 
 Run everything from the repository root (Python 3 with numba, numpy, scipy, matplotlib, and ldpc for the BP decoders).

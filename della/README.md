@@ -23,8 +23,9 @@ Settings: `ULI_SCRATCH` (the scratch directory on the cluster), `ULI_LOCAL` (loc
 | `hyp/` | `uli-hyp` | the {5,3,3,5} hyperbolic codes (`build.slurm` builds n = 90000): Localinf and the BP of Breuckmann-Londe | `scripts/ens_shard.py` |
 | `mitten/` | `uli-mitten` | the Mitten codes: Localinf, BP min-sum, BP product-sum, BP-OSD | `scripts/xz_shard.py` |
 | `bb/` | `uli-bb` | the bivariate bicycle codes: the same four decoders | `scripts/xz_shard.py` |
+| `gb/` | `uli-gb` | the generalized bicycle codes: the same four decoders | `scripts/xz_shard.py` |
 
 The task lists of `fix/` were sized from the decode times of earlier exploratory sweeps, which are not part of this
-repository; the lists themselves are kept as they were run. The Mitten and BB data also pool first runs made with a
-standalone copy of the same runner (job dirs `mitten-li` and `bb-li`); `scripts/xz_shard.py` reproduces their shards
+repository; the lists themselves are kept as they were run. The Mitten, BB and GB data also pool runs made with a
+standalone copy of the same runner (job dirs `mitten-li`, `bb-li` and `pk-li`); `scripts/xz_shard.py` reproduces their shards
 shot for shot.

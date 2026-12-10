@@ -4,8 +4,7 @@ rate against p (X and Z errors of rate p; a shot fails if either sector fails), 
 decoders; points with at least 10 failures; bars: 68% Clopper-Pearson.
   mitten  n = 630, 780, 975, Localinf t50R2a; distances: the upper bounds listed with the codes (a7b/yarn)
   bb      n = 144, 288 (Bravyi et al.), Localinf t100R9r9a (whole graph, rho = 9); exact distances
-  gb      n = 900 (Panteleev-Kalachev) and 1800 (same construction, scripts/gb_codes.py), Localinf t100R9r9a;
-          points with fewer than 10 failures are drawn as open triangles at the 68% upper limit
+  gb      n = 900 (Panteleev-Kalachev) and 1800 (same construction, scripts/gb_codes.py), Localinf t100R9r9a
 
 python -m plot_scripts.xz_pub mitten results/mitten/sweep_points.json results/mitten/fig_pub     (writes .pdf and .png)
 python -m plot_scripts.xz_pub bb results/bb/sweep_points.json results/bb/fig_pub
@@ -19,14 +18,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import NullFormatter
 
-from plot_scripts.paper_fig import FS_HEAD, FS_LABEL, FS_LEG, RC, cp, curve, style
+from plot_scripts.paper_fig import FS_HEAD, FS_LABEL, FS_LEG, RC, curve, style
 
 FAM = {   # n: (k, distance, distance is an upper bound); Localinf variant; x ticks
     "mitten": dict(codes={630: (126, 20, True), 780: (156, 22, True), 975: (195, 24, True)}, li="t50R2a",
                    xt=[0.01, 0.02, 0.03, 0.05]),
     "bb": dict(codes={144: (12, 12, False), 288: (12, 18, False)}, li="t100R9r9a", xt=[0.005, 0.01, 0.02, 0.03, 0.05]),
-    "gb": dict(codes={900: (50, 15, False), 1800: (50, None, False)}, li="t100R9r9a", xt=[0.01, 0.02, 0.03, 0.05],
-               limits=True),
+    "gb": dict(codes={900: (50, 15, False), 1800: (50, None, False)}, li="t100R9r9a", xt=[0.01, 0.02, 0.03, 0.05]),
 }
 OTHERS = [("bp_ms", plt.get_cmap("Reds")(0.75), "o", "BP min-sum"), ("bp_ps", plt.get_cmap("Purples")(0.75), "^", "BP product-sum"),
           ("bposd", plt.get_cmap("Greens")(0.7), "D", "BP-OSD")]
@@ -47,12 +45,6 @@ def main(fam, src, out):
                 R = sorted(({**r, "x": r["p"]} for r in rows if r["dec"] == dec and r["N"] == N), key=lambda r: r["x"])
                 curve(ax, R, color, marker, label)
                 lo = min([lo] + [r["fail"] / r["shots"] for r in R if r["fail"] >= 10])
-                if F.get("limits"):
-                    for r in R:
-                        if r["fail"] < 10:
-                            hi = cp(int(r["fail"]), int(r["shots"]))[1]
-                            ax.plot([r["x"]], [hi], "v", mfc="none", color=color, ms=9, mew=1.6, zorder=4)
-                            lo = min(lo, hi)
             ax.set_xscale("log")
             ax.set_yscale("log")
             ax.set_xticks(F["xt"])
@@ -65,8 +57,6 @@ def main(fam, src, out):
             style(ax, True)
         axs[0].set_ylim(lo / 2, 1.6)
         axs[0].set_ylabel(r"Logical error rate ($p_L$)", fontsize=FS_LABEL)
-        if F.get("limits"):
-            axs[0].plot([], [], "v", mfc="none", color="0.35", ms=9, mew=1.6, ls="none", label="< 10 failures (68% limit)")
         leg = axs[0].legend(frameon=True, fontsize=FS_LEG, loc="lower right", handlelength=1.5, facecolor="white",
                             edgecolor="none", framealpha=1.0, borderpad=0.3)
         leg.set_zorder(5)
