@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use the results or code in this repository, please cite the paper below."
+title: "universal-local-inference"
+type: software
+authors:
+  - family-names: Midha
+    given-names: Siddhant
+    affiliation: Princeton University
+  - family-names: Gopalakrishnan
+    given-names: Sarang
+    affiliation: Princeton University
+  - family-names: Abanin
+    given-names: Dmitry A.
+    affiliation: Princeton University
+repository-code: "https://github.com/siddhant-midha/universal-local-inference"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Universal local decoders for confined quantum LDPC codes"
+  authors:
+    - family-names: Midha
+      given-names: Siddhant
+      affiliation: Princeton University
+    - family-names: Gopalakrishnan
+      given-names: Sarang
+      affiliation: Princeton University
+    - family-names: Abanin
+      given-names: Dmitry A.
+      affiliation: Princeton University
+  year: 2026
+  journal: "arXiv preprint"
+  # Once the arXiv identifier is assigned, add it here, e.g.
+  # identifiers:
+  #   - type: other
+  #     value: "arXiv:XXXX.XXXXX"
+  # url: "https://arxiv.org/abs/XXXX.XXXXX"
