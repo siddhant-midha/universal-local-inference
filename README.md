@@ -113,7 +113,8 @@ failed = status != 1 or C.wrong_class(e ^ corr)
 ## License
 
 The code in this repository is released under the [MIT License](LICENSE). The Mitten code matrices in
-`codes/mitten/` are taken from github.com/a7b/yarn and remain subject to that repository's terms.
+`codes/mitten/` are taken from github.com/a7b/yarn (MIT License, Copyright (c) 2026 Aditya Bhardwaj; see
+[`codes/mitten/LICENSE`](codes/mitten/LICENSE)); please also cite Ref. [4] when using them.
 
 ## Citation
 

@@ -4,7 +4,8 @@ Lifted-product codes over the group algebras of non-abelian groups G, found by c
 "High-rate qLDPC processors", arXiv:2607.28795 (n = 5|G|, k = n/5, every check of weight 9); the matrices are those
 of github.com/a7b/yarn (processor_codes/mitten).
 The three largest: [[630, 126, <=20]], [[780, 156, <=22]] and [[975, 195, <=24]] (distances as listed there). Code
-files: `codes/mitten/mitten_n{630,780,975}.npz` (H_X, H_Z).
+files: `codes/mitten/mitten_n{630,780,975}.npz` (H_X, H_Z), redistributed under the MIT License of a7b/yarn
+(`codes/mitten/LICENSE`).
 
 **Noise and failures.** Every shot draws independent X **and** Z errors of rate p; each sector is decoded on its own
 (Z errors with H_X, X errors with H_Z), and the shot fails if either sector leaves a syndrome or a logical error.
