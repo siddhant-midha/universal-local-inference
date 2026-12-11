@@ -1,6 +1,6 @@
 # universal-local-inference
 
-Local-inference decoders (Localinf) of [M] on quantum LDPC code families from the literature, compared with the
+Local-inference decoders (Localinf) of [M] ([arXiv:2612.17305](https://arxiv.org/abs/2612.17305)) on quantum LDPC code families from the literature, compared with the
 decoders used for those codes before.
 
 ## Results
@@ -62,8 +62,8 @@ and compare Localinf (whole TN) with BP and BP-OSD [5, 6], with X and Z errors. 
 
 ## References
 
-- [M] S. Midha, S. Gopalakrishnan, D. A. Abanin, "Universal local decoders for confined quantum LDPC codes", arXiv
-  (2026).
+- [M] S. Midha, S. Gopalakrishnan, D. A. Abanin, "Universal local decoders for confined quantum LDPC codes",
+  arXiv:2612.17305 (2026).
 - [1] A. Grospellier, L. Grouès, A. Krishna, A. Leverrier, "Combining hard and soft decoders for hypergraph product
   codes", Quantum 5, 432 (2021).
 - [2] A. Leverrier, J.-P. Tillich, G. Zémor, "Quantum expander codes", FOCS 2015, arXiv:1504.00822.
@@ -132,8 +132,12 @@ If you use the results in this repo, please cite the original work (also in [`CI
 @article{midha2026universal,
   title   = {Universal local decoders for confined quantum {LDPC} codes},
   author  = {Midha, Siddhant and Gopalakrishnan, Sarang and Abanin, Dmitry A.},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
-  year    = {2026}
+  journal = {arXiv preprint arXiv:2612.17305},
+  year    = {2026},
+  eprint  = {2612.17305},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  doi     = {10.48550/arXiv.2612.17305}
 }
 ```
 

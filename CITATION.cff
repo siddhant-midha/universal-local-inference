@@ -28,9 +28,9 @@ preferred-citation:
       given-names: Dmitry A.
       affiliation: Princeton University
   year: 2026
-  journal: "arXiv preprint"
-  # Once the arXiv identifier is assigned, add it here, e.g.
-  # identifiers:
-  #   - type: other
-  #     value: "arXiv:XXXX.XXXXX"
-  # url: "https://arxiv.org/abs/XXXX.XXXXX"
+  journal: "arXiv preprint arXiv:2612.17305"
+  doi: "10.48550/arXiv.2612.17305"
+  url: "https://arxiv.org/abs/2612.17305"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.17305"
